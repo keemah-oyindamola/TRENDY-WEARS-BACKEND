@@ -17,6 +17,9 @@ exports.getProductById = async (req, res) => {
     if (!product) return res.status(404).json({ message: 'Product not found' })
     res.json(product)
   } catch (err) {
+    if (err.name === 'CastError') {
+      return res.status(400).json({ message: 'Invalid product ID' })
+    }
     res.status(500).json({ message: err.message })
   }
 }
