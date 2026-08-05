@@ -65,3 +65,13 @@ exports.login = async (req, res) => {
         res.status(500).json({ message: err.message })
     }
 }
+
+exports.getProfile = async (req, res) => {
+  // req.user is already attached by the protect middleware
+  res.json({
+    _id: req.user._id,
+    fullName: req.user.fullName,
+    email: req.user.email,
+    createdAt: req.user.createdAt,
+  })
+}
