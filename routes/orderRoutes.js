@@ -1,6 +1,6 @@
 const express = require('express')
 const router = express.Router()
-const { createOrder, getMyOrders, getOrderById } = require('../controllers/orderController')
+const { createOrder, getMyOrders, getOrderById } = require('../controller/orderController')
 const { protect } = require('../middleware/auth')
 
 router.post('/', protect, createOrder)

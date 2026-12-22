@@ -1,5 +1,5 @@
-const Order = require('../models/Order')
-const Product = require('../models/Product')
+const Order = require('../model/Order')
+const Product = require('../model/Product')
 
 exports.createOrder = async (req, res) => {
   try {
